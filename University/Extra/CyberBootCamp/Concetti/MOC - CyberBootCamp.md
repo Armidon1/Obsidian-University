@@ -78,6 +78,7 @@ tags:
 | waterfall (in [[Sovrascrivere il Return Address#waterfall · ret2win con un gate sul contenuto del buffer\|Sovrascrivere il Return Address]]) | Pwn | ret2win classico (No PIE, No canary): overflow del buffer fino al return address → `win()`, con gate `"I am worthy"` sul contenuto |
 | AliceInNowHereLand (in [[pwntools#AliceInNowHereLand · Overflow di una globale su un flag adiacente in BSS\|pwntools]]) | Pwn | overflow di una globale in `.bss`: `read` di 36 byte in un buffer da 32 → scrive sul flag `found` adiacente, che fa da gate a `win()`; data-only, nessun indirizzo |
 | pngret2win (in [[pwntools#pngret2win · ret2win con validazioni PNG, NUL e allineamento movaps\|pwntools]]) | Pwn | ret2win dietro validazioni PNG (magic bytes, checksum pari, IHDR@32); `IEND` posizionato con un NUL (`strlen`), `ret` gadget per l'allineamento di `system` |
+| schoolofeconomic / h0rS3_r4c3 (in [[pwntools#schoolofeconomic (h0rS3_r4c3) · ret2win dietro un gioco, con allineamento scelto dal target\|pwntools]]) | Pwn | ret2win: overflow in `choose_bet` (`read` 64 in buffer da 48, return a offset 56) dietro il gate nome+puntata; salto a `0x4018b5` per allineare `system` senza `ret` gadget |
 
 ## Percorsi trasversali
 
