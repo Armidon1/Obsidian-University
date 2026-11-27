@@ -49,7 +49,7 @@ tags:
 - Nel vault: [[Buffer Overflow]]
 
 ### Binary exploitation: mitigazioni e workaround
-- [[Canary dello Stack]] · [[PIE]] · [[NX]] · [[Shellcode]] · [[Ret2Stack]] · [[ROP]] · [[Allineamento dello Stack (movaps)]]
+- [[Canary dello Stack]] · [[PIE]] · [[NX]] · [[Shellcode]] · [[Ret2Stack]] · [[ROP]] · [[Allineamento dello Stack (movaps)]] · [[PRNG Prevedibile (srand e time)]]
 - Nel vault: [[Stack Canary]]
 
 ### Crittografia (Crypto 1)
@@ -80,6 +80,7 @@ tags:
 | pngret2win (in [[pwntools#pngret2win · ret2win con validazioni PNG, NUL e allineamento movaps\|pwntools]]) | Pwn | ret2win dietro validazioni PNG (magic bytes, checksum pari, IHDR@32); `IEND` posizionato con un NUL (`strlen`), `ret` gadget per l'allineamento di `system` |
 | schoolofeconomic / h0rS3_r4c3 (in [[pwntools#schoolofeconomic (h0rS3_r4c3) · ret2win dietro un gioco, con allineamento scelto dal target\|pwntools]]) | Pwn | ret2win: overflow in `choose_bet` (`read` 64 in buffer da 48, return a offset 56) dietro il gate nome+puntata; salto a `0x4018b5` per allineare `system` senza `ret` gadget |
 | secure_login / s3Cur3_l0g1n (in [[pwntools#secure_login (s3Cur3_l0g1n) · leak con %s su un buffer non terminato\|pwntools]]) | Pwn | info-leak: `%s` su una username non terminata (`read` senza `\0`) sconfina nel campo `password` adiacente della struct → ruba la password admin |
+| supersecurelogin / sUp3r_s3Cur3_l0g1n (in [[pwntools#supersecurelogin (sUp3r_s3Cur3_l0g1n) · password da srand(time) riprodotta con ctypes\|pwntools]]) | Pwn | PRNG prevedibile: password admin da `srand(time(NULL))` + `rand()`, riprodotta con `ctypes` sulla libc e brute della finestra di semi |
 
 ## Percorsi trasversali
 
