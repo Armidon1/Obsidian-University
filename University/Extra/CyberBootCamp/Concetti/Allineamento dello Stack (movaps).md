@@ -46,5 +46,5 @@ Il return address della funzione vulnerabile punta al `ret` gadget; subito dopo,
 ## Collegamenti
 
 - **Concetti correlati**: [[Sovrascrivere il Return Address]] · [[ROP]] · [[Ret2Stack]] · [[Calling Convention]]
-- **Challenge**: [[pwntools#pngret2win · ret2win con validazioni PNG, NUL e allineamento movaps|pngret2win]]
+- **Challenge**: [[pwntools#WINdblow (wind_blow) · ret2win con `system`: quando il `ret` di allineamento serve davvero|WINdblow]] (si aggiunge il `ret`) · [[pwntools#schoolofeconomic (h0rS3_r4c3) · ret2win dietro un gioco, con allineamento scelto dal target|schoolofeconomic]] (si sceglie il punto d'ingresso) · [[pwntools#pngret2win · ret2win con validazioni PNG, NUL e allineamento movaps|pngret2win]]
 - **Mappa**: [[MOC - CyberBootCamp]]

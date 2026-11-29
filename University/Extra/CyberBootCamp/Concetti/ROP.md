@@ -18,7 +18,8 @@ tags:
 
 ## Collegamenti
 
-- **Concetti correlati**: [[NX]] · [[Ret2Stack]] · [[Shellcode]]
+- **Concetti correlati**: [[NX]] · [[Ret2Stack]] · [[Shellcode]] · [[Calling Convention]]
+- **Challenge**: [[pwntools#tictactoe (tic_tac_toe) · ret2syscall "da manuale": `execve` via ROP senza mitigazioni|tictactoe]] (ret2syscall puro) · [[pwntools#Csaw · Catena ROP con 5 argomenti e stringhe già presenti nel binario|Csaw]] · [[pwntools#GrandmasCake · Leak del return address per battere il PIE e ROP a `execve`|GrandmasCake]] · [[pwntools#roppery · Leak del canary + ROP a `execve` su un menu a due primitive|roppery]]
 - **Mappa**: [[MOC - CyberBootCamp]]
 
 > [!info] Approfondimento
