@@ -35,6 +35,13 @@ La **site map** dell'applicazione (struttura di URL e risorse scoperte) e soprat
 
 Prendi una singola richiesta, la **modifichi a mano e la rilanci** quante volte vuoi, osservando la risposta. È lo strumento del testing manuale: provare payload, manomettere parametri, analizzare flussi di autenticazione.
 
+> [!tip] Operatività (le cose che all'esame ti bloccano)
+> - **Send to Repeater** = `Ctrl+R` da una richiesta della HTTP history o del Proxy: eredita anche la destinazione.
+> - **La destinazione è il campo `Target` in alto** (host, porta, HTTP/HTTPS), _separato_ dal testo della richiesta: Burp invia lì anche se cancelli metodo e `Host`. Lo cambi con la **matita** accanto a Target.
+> - **Repeater è stateless**: **non** applica i `Set-Cookie` che arrivano nella risposta. Per usare un cookie nuovo (dopo un login, o uno manomesso) lo **copi a mano** nell'header `Cookie` della richiesta. Manomettere il cookie è un attacco a sé: se contiene dati come `{"admin": false}`, provi a cambiarli in `true`.
+> - **`Content-Length` lo ricalcola Burp** quando cambi il body: non contarlo a mano. (Formati del body in [[HTTP#Content-Type del body — urlencoded, multipart, JSON]].)
+> - Burp **"ripara" le richieste malformate** prima di spedirle: per mandare byte davvero illegali (versione/metodo assurdi, header giganti, sintassi rotta) ti serve una **socket grezza** (es. `socket` in Python), non Burp.
+
 ### Intruder
 
 Automatizza l'invio di una richiesta variando uno o più punti (`§marcati§`) con liste di payload. Quattro **modalità d'attacco**:

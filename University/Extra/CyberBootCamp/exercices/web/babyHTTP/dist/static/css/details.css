@@ -1,0 +1,13 @@
+.content-details {
+    text-align: center;
+}
+
+.image-container {
+    max-width: 600px;
+    margin: auto;
+}
+
+.image-details {
+    width: 100%;
+    height: auto;
+}

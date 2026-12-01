@@ -128,6 +128,9 @@ if (in_array($_GET['page'], $allowed)) {
 $page = str_replace('../', '', $_GET['page']);
 ```
 
+> [!warning] `str_replace('../', '')` è una difesa fragile
+> Rimuovere `../` per sottrazione è aggirabile: `....//` lascia un `../` valido dopo una sola passata, e il **double encoding** (`%252e%252e%252f`) supera il filtro quando c'è una decodifica successiva (il filtro vede `%2e%2e%2f`, il filesystem riceve `../`). Dettagli in [[Path Traversal#3.3 Dove avvengono le due decodifiche nel codice]]. Difesa solida = **allowlist** + canonicalizzazione (`realpath`) con verifica del contenimento.
+
 ---
 
 ## LFI vs RFI — differenza fondamentale

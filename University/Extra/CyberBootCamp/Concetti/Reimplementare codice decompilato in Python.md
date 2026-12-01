@@ -73,6 +73,53 @@ print(food.decode())
 - **`(food[i] - (key[i - 5] ^ 0x42)) & 0xFF`**: le parentesi attorno allo XOR sono obbligatorie (vedi *Precedenza* sotto); `& 0xFF` riproduce l'overflow di un byte.
 - **`food.decode()`**: da byte a testo; `print(food)` stamperebbe `bytearray(b'...')`.
 
+## Variante: ricompilare il C — SuperCatLovers
+
+Quando il programma *produce* la flag e non legge input, spesso non serve nemmeno tradurre in Python: basta **sistemare il decompilato finché compila** e rieseguirlo. È il caso di `SuperCatLovers`, dove tutta la logica lavora su una lista concatenata.
+
+La struttura è una linked list di caratteri:
+
+```c
+struct node { char value; struct node *next; };
+```
+
+`create` costruisce la lista dalla "strana stringa" `it'sDIOHi_D03sG0mPi_MyD0G_f00Dh3r?\n`, poi quattro funzioni la trasformano:
+
+| Funzione | Cosa fa |
+|---|---|
+| `garfield(&list, c)` | **rimuove** tutti i nodi con `value == c` (ricorsiva); qui elimina `D`, `0`, `G`, `s` — "odiamo i cani" |
+| `nyan_cat(&list, c, n)` | **inserisce** un nodo `c` prima della posizione `n` (scende di `n` nodi, poi `malloc` + aggancio) |
+| `sylvester(&list, a, b)` | **sostituisce** ogni `value == a` con `b`; qui `'` → `{` e `?` → `}` |
+| `flag(list)` | stampa la lista nodo per nodo |
+
+Le posizioni degli inserimenti vengono dalle globali (da esportare con `Shift+E`, vedi [[Esportare Dati da IDA]]): `c[] = {0,0,7,7}`, `t[] = {23}`, `s[] = {12,…}`, e `a = 94489280527` letta come **due interi da 32 bit** (`*((unsigned int *)&a + k)` → `15` e `22`, i byte bassi e alti di `a`).
+
+> [!warning] Gli errori da correggere nel decompilato
+> IDA lascia il codice **non compilabile**; i punti che rompono tutto:
+> - `struct node { char c; struct node next; };` → il campo è un puntatore: `struct node *next;` (altrimenti tipo incompleto e ricorsione impossibile);
+> - `create` ritorna `struct node`, non `struct node *`;
+> - nelle ricorsioni di `sylvester`/`nyan_cat` IDA fa aritmetica `+ 8` sul puntatore (l'offset del campo `next`): va riscritta come `&temp->next`;
+> - gli array globali: `int *c = [0,0,7,7]` **non è C** — si scrive `unsigned int c[] = {0,0,7,7}` (vedi [[Struct in IDA]] per i tipi).
+
+> [!bug] Il bug che dà segmentation fault
+> Riscrivendo `flag` a mano è facile sbagliare la ricorsione:
+> ```c
+> void flag(struct node *node){
+>     if (node == NULL) printf("\n");
+>     else { printf("%c", node->value); flag(node); }   // ← sempre lo stesso nodo
+> }
+> ```
+> `flag(node)` non avanza mai, `node` non diventa mai `NULL`: ricorsione infinita → **stack overflow** → segfault (dopo aver stampato infinite volte lo stesso carattere). La riga giusta è `flag(node->next)`.
+
+Sistemato tutto, il programma compila e stampato produce la flag:
+
+```text
+ccit{IOccHi_S3mP4i_My_f4th3r}
+```
+
+> [!tip] Rifare > invertire
+> Come Sn4k3, il programma **produce** la flag (non controlla un input), quindi basta rieseguirlo: non c'è niente da invertire. Il valore aggiunto del reversing qui è solo capire *cosa* fanno `garfield`/`nyan_cat`/`sylvester` abbastanza da farle ricompilare.
+
 ## Tradurre i tipi
 
 | C / IDA | Python |

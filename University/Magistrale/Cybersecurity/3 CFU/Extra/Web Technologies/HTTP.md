@@ -269,6 +269,9 @@ Strict-Transport-Security: max-age=63072000
 - **`5xx` (Server Error):** The server failed to fulfill an apparently valid request.
     
     - `500 Internal Server Error`: A generic error on the server side.
+
+> [!tip] Guarda sempre la status line (non solo il body)
+> Il **codice di stato** è la prima riga della risposta e spesso dice più del contenuto. Oltre ai classici, utili in CTF: `405 Method Not Allowed` (route giusta, metodo sbagliato → prova GET/POST), `414 URI Too Long`, `431 Request Header Fields Too Large`, `501 Not Implemented` (metodo sconosciuto), `505 HTTP Version Not Supported`. Se una challenge dice "la flag è il response code", quel numero è nella **status line**, non nel body.
         
 
 ---
@@ -326,3 +329,34 @@ La differenza "URL vs body" è esattamente ciò che spiega cose che hai già vis
 - La **reflected [[XSS]]** spesso passa per un parametro GET, perché basta un link preparato (`?q=<script>...`) — il payload sta nell'URL, comodo da consegnare in un link di phishing.
 
 In sintesi: il _perché_ esistono (intento) lo avevi capito; il pezzo nuovo è il _dove_ mettono i dati (URL per GET, body per POST), ed è da lì che discendono quasi tutte le conseguenze pratiche e di sicurezza.
+
+---
+## Content-Type del body — urlencoded, multipart, JSON
+
+Il body di una richiesta è **solo una sequenza di byte**: il server lo interpreta come campi _solo se_ dichiari il formato con l'header **`Content-Type`**. Se mandi un POST con un body ma il server "non vede" i parametri (es. _"parameter incorrect / missing"_), il **primo sospetto è sempre il `Content-Type`**.
+
+| Cosa mandi | `Content-Type` | Body |
+|---|---|---|
+| Campi semplici `chiave=valore` | `application/x-www-form-urlencoded` | `user=admin&pass=1234` |
+| Campi **+ file** (upload) | `multipart/form-data; boundary=----X` | parti separate dal boundary (vedi sotto) |
+| Dati strutturati | `application/json` | `{"user":"admin"}` |
+
+> [!example] `multipart/form-data` — struttura (upload di file)
+> ```
+> Content-Type: multipart/form-data; boundary=----X
+>
+> ------X
+> Content-Disposition: form-data; name="device"
+>
+> admin
+> ------X
+> Content-Disposition: form-data; name="firmware"; filename="fw.bin"
+> Content-Type: application/octet-stream
+>
+> <contenuto del file>
+> ------X--
+> ```
+> Si usa **solo** quando serve caricare un file (c'è un `filename=`). Il modo comodo per costruirlo: fai l'upload da un form nel browser con l'intercept di Burp attivo e lascia che sia il browser a generare il boundary; poi nel Repeater modifichi nomi e valori dei campi.
+
+> [!tip] Regola d'esame
+> POST che "non funziona" → controlla il **`Content-Type`**: `application/x-www-form-urlencoded` per i campi, `multipart/form-data` per i file, `application/json` per il JSON. Il `Content-Length` lo ricalcola Burp da solo (vedi [[Burp Suite#Repeater]]).

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/global.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    {% include 'subtemplates/link_bootstrap.html' %}
+    {% include 'subtemplates/favicon.html' %}
+</head>
+<body>
+    {% include 'subtemplates/header.html' %}
+    
+    <div class="content-details">
+        <h2>Error</h2>
+        <div class="image-container">
+            <img src="https://i.gifer.com/4UXy.gif" class="image-details" alt="Image representing a fatal error in the system">
+        </div>
+        <p>
+            <span class="text-danger availability-dot">&#8226;</span> {{ error }}
+        </p>
+    </div>
+
+    <button>
+        <a href="/">Return to home</a>
+        <a href="{{ generator_URL }}">Back to last page</a>
+    </button>
+
+    {% include 'subtemplates/script_bootstrap.html' %}
+</body>
+</html>

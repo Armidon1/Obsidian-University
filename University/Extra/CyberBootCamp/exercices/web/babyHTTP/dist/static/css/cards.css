@@ -1,0 +1,11 @@
+.rectangular-image-container {
+    width: 100%;
+    height: 300px;
+    overflow: hidden;
+}
+
+.object-fit-cover {
+    object-fit: cover;
+    width: 100%;
+    height: 120%;
+}

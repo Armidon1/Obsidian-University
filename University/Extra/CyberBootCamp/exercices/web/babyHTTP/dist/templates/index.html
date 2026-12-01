@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>List of items</title>
+    {% include 'subtemplates/link_bootstrap.html' %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/global.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/cards.css') }}">
+    {% include 'subtemplates/favicon.html' %}
+</head>
+<body class="container mt-4">
+
+    {% include 'subtemplates/header.html' %}
+
+
+    <div class="row mt-3">
+        <div class="col-md-6 offset-md-3">
+            <form action="{{ url_for('search_article') }}" method="POST">
+                <div class="input-group mb-3">
+                    <input type="text" class="form-control" placeholder="Search articles" name="search" value="{{ search }}">
+                    <div class="input-group-append">
+                        <button class="btn btn-outline-secondary" type="submit">Search</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <div class="row">
+        {% for article in articles %}
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <div class="rectangular-image-container">
+                        <img src="{{ article['image'] }}" class="card-img-top object-fit-cover" alt="{{ article['name'] }}">
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">{{ article['name'] }}</h5>
+                        <p class="card-text">Type: {{ article['type'] }}</p>
+                        <p class="card-text">Price: ${{ article['price'] }}</p>
+                        <p class="card-text">
+                            Availability: 
+                            {% if article['available'] %}
+                                <span class="text-success availability-dot">&#8226;</span> Available
+                            {% else %}
+                                <span class="text-danger availability-dot">&#8226;</span> Not available
+                            {% endif %}
+                        </p>
+                        <a href="{{ url_for('article', article_id=article['id']) }}" class="btn btn-info">Details</a>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+    
+
+    {% include 'subtemplates/script_bootstrap.html' %}
+
+</body>
+</html>

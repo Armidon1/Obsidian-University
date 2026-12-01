@@ -78,6 +78,34 @@ https://insecure-website.com/loadImage?filename=..\..\..\windows\win.ini
 
 > [!info] Perché `..//` può funzionare Alcuni filtri "puliscono" l'input rimuovendo `../` **una sola volta**, non ricorsivamente. Con `....//` o `..//`, dopo la rimozione di una sequenza interna resta comunque un `../` valido. È il motivo per cui la sanificazione _per sottrazione_ (blacklist) è fragile.
 
+### 3.3 Dove avvengono le due decodifiche nel codice
+
+> [!info] Il punto che non si vede: una decodifica è "gratis"
+> _(Dal lab CyberBootCamp **Path Traversal Playground**, livello "loop + urldecode".)_ Il double encoding confonde perché una delle due decodifiche **non è scritta dallo sviluppatore**: la fa il framework quando legge il parametro. Il filtro sta **in mezzo** ai due decode.
+>
+> ```python
+> # Flask / Python
+> p = request.args.get("p")   # DECODE #1 (automatico, Werkzeug): %252e → %2e
+> while "../" in p:           # FILTRO in loop: cerca "../" in chiaro → NON lo trova
+>     p = p.replace("../", "")
+> p = unquote(p)             # DECODE #2 (esplicito): %2e%2e%2f → ../
+> open("files/" + p)         # legge /flag.txt
+> ```
+> ```php
+> // PHP, stesso schema
+> $p = $_GET['p'];                 // DECODE #1 automatico (PHP decodifica $_GET una volta)
+> while (strpos($p,'../')!==false) $p = str_replace('../','',$p); // FILTRO
+> $p = urldecode($p);              // DECODE #2 esplicito
+> readfile("files/".$p);
+> ```
+> Con `%252e%252e%252f`: il DECODE #1 lo lascia a `%2e%2e%2f` (il filtro non vede nessun `../`), e solo il DECODE #2 — **dopo** il filtro — lo riporta a `../`. Nelle architetture reali i due decode stanno su **macchine diverse**: reverse proxy/WAF che decodifica e controlla, backend che decodifica di nuovo.
+
+> [!warning] Encoding singolo: fallisce _senza_ errore
+> Con `%2e%2e%2f` il DECODE #1 lo trasforma subito in `../`; il filtro lo vede e lo **cancella**. Resta `flag.txt`, e il DECODE #2 su una stringa senza `%` è un **no-op** (nessun errore, la restituisce identica). Il server legge `files/flag.txt` → file inesistente → _"File non trovato"_. Il filtro non _rompe_ l'input: lo **neutralizza**, riconducendolo a un percorso lecito dentro la cartella base.
+
+> [!tip] Raggiungere la radice: abbondare con i `../`
+> Non serve sapere quanto è profonda la cartella base. `../` applicato in `/` resta `/`: i `../` **in eccesso sono innocui**. Quindi `../../../../../../flag.txt` arriva a `/flag.txt` qualunque sia la profondità, senza doverla contare.
+
 ---
 
 ## 4. Escalation: da lettura a RCE (collegamento al lab 0x04)

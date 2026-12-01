@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ article['name'] }} - Dettagli</title>
+    {% include 'subtemplates/link_bootstrap.html' %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/global.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/details.css') }}">
+    {% include 'subtemplates/favicon.html' %}
+</head>
+<body class="container">
+
+    {% include 'subtemplates/header.html' %}
+
+    <div class="content-details mt-4 mb-2">
+        <h2>{{ article['name'] }}</h2>
+        <div class="image-container">
+            <img src="{{ article['image'] }}" class="image-details" alt="{{ article['name'] }}">
+        </div>
+        <p class="mt-4">Type: {{ article['type'] }}</p>
+        <p>Price: ${{ article['price'] }}</p>
+        <p>
+            Availability: 
+            {% if article['available'] %}
+                <span class="text-success availability-dot">&#8226;</span> Available
+            {% else %}
+                <span class="text-danger availability-dot">&#8226;</span> Not available
+            {% endif %}
+        </p>
+        <a href="#" class="btn btn-info mb-4">Add to cart</a>
+    </div>
+
+    {% include 'subtemplates/script_bootstrap.html' %}
+</body>
+</html>
+

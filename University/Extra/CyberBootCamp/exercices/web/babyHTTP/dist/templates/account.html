@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ user['username'] }}</title>
+    {% include 'subtemplates/link_bootstrap.html' %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/global.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/details.css') }}">
+    {% include 'subtemplates/favicon.html' %}
+</head>
+<body class="container">
+
+    {% include 'subtemplates/header.html' %}
+
+    <div class="content-details mt-4 mb-2">
+        <h2>{{ user['username'] }}</h2>
+        <div class="image-container">
+            <img src="{{ user['propic'] }}" class="image-details" alt="{{ user['username'] }} profile picture">
+        </div>
+        <p class="mt-4">
+            {% if user['admin'] %}
+                <span class="text-success availability-dot">&#8226;</span> Admin
+            {% else %}
+                <span class="text-danger availability-dot">&#8226;</span> Not an admin
+            {% endif %}
+        </p>
+    </div>
+    
+    <form method="POST" action="/account/edit">
+        <input type="text" class="form-control" id="propic" name="propic" required>
+        <button type="submit" class="btn btn-info mt-2">Change propic URL</button>
+    </form>
+
+    <br>
+    <br>
+
+    <form method="POST" action="{{ url_for('logout') }}">
+        <button type="submit" class="btn btn-info mb-4">Logout</button>
+
+
+
+    {% include 'subtemplates/script_bootstrap.html' %}
+</body>
+</html>
