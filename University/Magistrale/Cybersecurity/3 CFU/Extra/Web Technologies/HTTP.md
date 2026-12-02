@@ -335,11 +335,11 @@ In sintesi: il _perché_ esistono (intento) lo avevi capito; il pezzo nuovo è i
 
 Il body di una richiesta è **solo una sequenza di byte**: il server lo interpreta come campi _solo se_ dichiari il formato con l'header **`Content-Type`**. Se mandi un POST con un body ma il server "non vede" i parametri (es. _"parameter incorrect / missing"_), il **primo sospetto è sempre il `Content-Type`**.
 
-| Cosa mandi | `Content-Type` | Body |
-|---|---|---|
-| Campi semplici `chiave=valore` | `application/x-www-form-urlencoded` | `user=admin&pass=1234` |
-| Campi **+ file** (upload) | `multipart/form-data; boundary=----X` | parti separate dal boundary (vedi sotto) |
-| Dati strutturati | `application/json` | `{"user":"admin"}` |
+| Cosa mandi                     | `Content-Type`                        | Body                                     |
+| ------------------------------ | ------------------------------------- | ---------------------------------------- |
+| Campi semplici `chiave=valore` | `application/x-www-form-urlencoded`   | `user=admin&pass=1234`                   |
+| Campi **+ file** (upload)      | `multipart/form-data; boundary=----X` | parti separate dal boundary (vedi sotto) |
+| Dati strutturati               | `application/json`                    | `{"user":"admin"}`                       |
 
 > [!example] `multipart/form-data` — struttura (upload di file)
 > ```

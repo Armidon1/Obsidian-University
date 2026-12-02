@@ -1,0 +1,14 @@
+I found this exercise on SDC course site, but I don't remember how to do it. Can you help me?
+
+int f(int x, int y) {
+return (x+y)*(x-y);
+}
+
+Compile with:
+$ gcc -m32 -o get_flag main.o your_code.s
+
+Then run with:
+$ ./get_flag your_code.s
+
+If you have trouble by compiling with -m32 try the following commands:
+$ sudo apt-get install gcc-multilib

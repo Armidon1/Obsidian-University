@@ -1,0 +1,11 @@
+I was studing for SDC and I found this code on the internet. I tried to translate it in ASM but it's too difficult for me. Can you help me?
+
+Compile with:
+$ gcc -m32 -o get_flag main.o your_code.s
+
+Then run with:
+$ ./get_flag your_code.s
+
+If you have trouble by compiling with -m32 try the following commands:
+$ sudo apt-get install gcc-multilib
+

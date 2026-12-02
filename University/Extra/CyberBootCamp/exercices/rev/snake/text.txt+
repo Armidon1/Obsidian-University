@@ -1,0 +1,4 @@
+I'm hungry! I need those apples!!!
+
+you'll need to install the ncurses library:
+$: sudo apt-get install libncurses5-dev libncursesw5-dev
